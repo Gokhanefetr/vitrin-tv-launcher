@@ -137,7 +137,7 @@ adb install vitrin.apk
 # Set Vitrin as the default Home launcher
 adb shell cmd package set-home-activity app.vitrin.tv/.MainActivity
 
-# Push custom wallpapers (.jpg, .jpeg, .png, .webp)
+# Push custom wallpapers (.jpg, .jpeg, .png, .webp) - "duvar" means "wallpaper"
 adb push photo.jpg /sdcard/Android/data/app.vitrin.tv/files/duvar/
 
 # Revert to Google TV default launcher
