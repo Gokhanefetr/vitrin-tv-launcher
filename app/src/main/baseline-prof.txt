@@ -1,0 +1,7 @@
+# Startup & Home UI Baseline Profile for Vitrin TV Launcher
+Lapp/vitrin/tv/MainActivity;
+Lapp/vitrin/tv/LauncherViewModel;
+Lapp/vitrin/tv/data/**;
+Lapp/vitrin/tv/ui/**;
+HSPLapp/vitrin/tv/MainActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLapp/vitrin/tv/MainActivity;->onResume()V

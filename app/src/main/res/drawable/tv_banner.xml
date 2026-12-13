@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Deep Graphite-Navy Background -->
+    <path android:pathData="M0,0 L320,0 L320,180 L0,180 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="180"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#FF0D131F" android:offset="0.0" />
+                <item android:color="#FF151F30" android:offset="0.55" />
+                <item android:color="#FF090C12" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle top highlight line -->
+    <path
+        android:fillColor="#22FFFFFF"
+        android:pathData="M24,20 L296,20 L296,21 L24,21 Z" />
+
+    <!-- Minimal TV Mark (Left) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48,60 L114,60 A10,10 0 0,1 124,70 L124,106 A10,10 0 0,1 114,116 L48,116 A10,10 0 0,1 38,106 L38,70 A10,10 0 0,1 48,60 Z"
+        android:strokeWidth="3.8"
+        android:strokeColor="#F2F6FA" />
+
+    <!-- Inner Hero Tile + Favorite Dots inside TV Frame -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M51,71 L86,71 A3,3 0 0,1 89,74 L89,89 A3,3 0 0,1 86,92 L51,92 A3,3 0 0,1 48,89 L48,74 A3,3 0 0,1 51,71 Z" />
+    <path
+        android:fillColor="#55FFFFFF"
+        android:pathData="M96,71 L111,71 A3,3 0 0,1 114,74 L114,89 A3,3 0 0,1 111,92 L96,92 A3,3 0 0,1 93,89 L93,74 A3,3 0 0,1 96,71 Z" />
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M50,99 L67,99 A2.5,2.5 0 0,1 69.5,101.5 L69.5,105.5 A2.5,2.5 0 0,1 67,108 L50,108 A2.5,2.5 0 0,1 47.5,105.5 L47.5,101.5 A2.5,2.5 0 0,1 50,99 Z" />
+    <path
+        android:fillColor="#88FFFFFF"
+        android:pathData="M75,99 L92,99 A2.5,2.5 0 0,1 94.5,101.5 L94.5,105.5 A2.5,2.5 0 0,1 92,108 L75,108 A2.5,2.5 0 0,1 72.5,105.5 L72.5,101.5 A2.5,2.5 0 0,1 75,99 Z" />
+    <path
+        android:fillColor="#55FFFFFF"
+        android:pathData="M100,99 L111.5,99 A2.5,2.5 0 0,1 114,101.5 L114,105.5 A2.5,2.5 0 0,1 111.5,108 L100,108 A2.5,2.5 0 0,1 97.5,105.5 L97.5,101.5 A2.5,2.5 0 0,1 100,99 Z" />
+
+    <!-- Minimal Stand Base -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M65,123 L97,123 A2,2 0 0,1 99,125 A2,2 0 0,1 97,127 L65,127 A2,2 0 0,1 63,125 A2,2 0 0,1 65,123 Z" />
+
+    <!-- Wordmark: "Vitrin" (clean geometric sans-serif) -->
+    <!-- V -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M148,70 L161,108 L174,70"
+        android:strokeWidth="4.6"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- i (stem + dot) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M186,83 L186,108"
+        android:strokeWidth="4.6"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M186,69.3 a2.7,2.7 0 1,0 0,5.4 a2.7,2.7 0 1,0 0,-5.4 Z" />
+
+    <!-- t -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M203,72 L203,103 Q203,108 208,108 L211,108 M197,83 L210,83"
+        android:strokeWidth="4.6"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- r -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M222,83 L222,108 M222,90 C222,84 227,82 233,82.5"
+        android:strokeWidth="4.6"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- i (stem + dot) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M244,83 L244,108"
+        android:strokeWidth="4.6"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M244,69.3 a2.7,2.7 0 1,0 0,5.4 a2.7,2.7 0 1,0 0,-5.4 Z" />
+
+    <!-- n -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M258,83 L258,108 M258,91 C258,84 263,82 269,82 C275,82 279,85 279,92 L279,108"
+        android:strokeWidth="4.6"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Subtle accent bar under wordmark -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M148,120 L184,120 A1.5,1.5 0 0,1 185.5,121.5 A1.5,1.5 0 0,1 184,123 L148,123 A1.5,1.5 0 0,1 146.5,121.5 A1.5,1.5 0 0,1 148,120 Z" />
+</vector>
