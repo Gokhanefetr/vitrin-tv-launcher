@@ -13,6 +13,7 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.palette.graphics.Palette
+import app.vitrin.tv.R
 import java.text.Collator
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -65,13 +66,13 @@ class AppRepository(private val context: Context) {
                 byPackage[pkg] = AppItem(
                     packageName = pkg,
                     activityName = resolved.activityInfo.name,
-                    label = "Ayarlar",
+                    label = context.getString(R.string.fallback_settings_label),
                     isTvApp = true
                 )
             }
         }
 
-        val collator = Collator.getInstance(trLocale).apply {
+        val collator = Collator.getInstance(Locale.getDefault()).apply {
             strength = Collator.PRIMARY
         }
         return byPackage.values.sortedWith { a, b -> collator.compare(a.label, b.label) }

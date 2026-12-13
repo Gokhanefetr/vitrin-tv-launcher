@@ -36,6 +36,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -48,6 +50,7 @@ import androidx.tv.material3.Glow
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import app.vitrin.tv.R
 import app.vitrin.tv.data.SleepTimerState
 import app.vitrin.tv.data.TvInputItem
 import app.vitrin.tv.data.WallpaperMode
@@ -105,14 +108,14 @@ fun QuickSettingsDrawer(
             item(key = "header") {
                 Column(modifier = Modifier.padding(bottom = 6.dp)) {
                     Text(
-                        text = "Hızlı Ayarlar",
+                        text = stringResource(R.string.quick_settings_title),
                         color = ProColors.TextPrimary,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Kapatmak için Geri tuşuna bas",
+                        text = stringResource(R.string.quick_settings_close_hint),
                         color = ProColors.TextMuted,
                         fontSize = 11.sp
                     )
@@ -121,7 +124,7 @@ fun QuickSettingsDrawer(
 
             // 1. Input Source Section
             item(key = "section_inputs") {
-                SectionLabel("GİRİŞ KAYNAĞI")
+                SectionLabel(stringResource(R.string.section_input_source))
             }
 
             if (tvInputs.isNotEmpty()) {
@@ -133,7 +136,11 @@ fun QuickSettingsDrawer(
                     DrawerActionRow(
                         icon = Icons.AutoMirrored.Rounded.Input,
                         title = input.label,
-                        subtitle = if (input.isPassthrough) "Harici giriş" else "Canlı TV / Uydu",
+                        subtitle = if (input.isPassthrough) {
+                            stringResource(R.string.input_subtitle_external)
+                        } else {
+                            stringResource(R.string.input_subtitle_live_tv)
+                        },
                         onClick = { onSelectInput(input) },
                         modifier = if (isFirst) Modifier.focusRequester(firstFocus) else Modifier
                     )
@@ -141,8 +148,8 @@ fun QuickSettingsDrawer(
                 item(key = "input_picker_alt") {
                     DrawerActionRow(
                         icon = Icons.AutoMirrored.Rounded.Input,
-                        title = "Sistem Giriş Seçicisi",
-                        subtitle = "Tüm HDMI / Uydu kaynakları",
+                        title = stringResource(R.string.input_system_picker_title),
+                        subtitle = stringResource(R.string.input_system_picker_subtitle),
                         onClick = onOpenSystemInputs
                     )
                 }
@@ -150,8 +157,8 @@ fun QuickSettingsDrawer(
                 item(key = "input_picker_primary") {
                     DrawerActionRow(
                         icon = Icons.AutoMirrored.Rounded.Input,
-                        title = "Giriş Kaynağı Seç",
-                        subtitle = "HDMI / Uydu sistem seçicisini aç",
+                        title = stringResource(R.string.input_select_title),
+                        subtitle = stringResource(R.string.input_select_subtitle),
                         onClick = onOpenSystemInputs,
                         modifier = Modifier.focusRequester(firstFocus)
                     )
@@ -161,7 +168,7 @@ fun QuickSettingsDrawer(
             // 2. Wallpaper Section
             item(key = "section_wallpaper") {
                 Spacer(modifier = Modifier.height(4.dp))
-                SectionLabel("ARKA PLAN")
+                SectionLabel(stringResource(R.string.section_wallpaper))
             }
 
             item(key = "wallpaper_block") {
@@ -175,14 +182,18 @@ fun QuickSettingsDrawer(
             // 3. Sound & System Settings
             item(key = "section_controls") {
                 Spacer(modifier = Modifier.height(4.dp))
-                SectionLabel("SİSTEM")
+                SectionLabel(stringResource(R.string.section_system))
             }
 
             item(key = "sound") {
                 DrawerActionRow(
                     icon = Icons.AutoMirrored.Rounded.VolumeUp,
-                    title = "Ses Ayarları",
-                    subtitle = if (volumePercent > 0) "Medya sesi: %$volumePercent" else "Ses çıkışı ve düzey",
+                    title = stringResource(R.string.sound_settings_title),
+                    subtitle = if (volumePercent > 0) {
+                        stringResource(R.string.sound_volume_format, volumePercent)
+                    } else {
+                        stringResource(R.string.sound_settings_subtitle)
+                    },
                     onClick = onOpenSound
                 )
             }
@@ -199,8 +210,8 @@ fun QuickSettingsDrawer(
             item(key = "network") {
                 DrawerActionRow(
                     icon = Icons.Rounded.Wifi,
-                    title = "Ağ Ayarları",
-                    subtitle = networkStatus.ifBlank { "Wi-Fi ve Ethernet" },
+                    title = stringResource(R.string.network_settings_title),
+                    subtitle = networkStatus.ifBlank { stringResource(R.string.network_settings_subtitle) },
                     onClick = onOpenNetwork
                 )
             }
@@ -209,8 +220,8 @@ fun QuickSettingsDrawer(
             item(key = "all_settings") {
                 DrawerActionRow(
                     icon = Icons.Rounded.Settings,
-                    title = "Tüm Ayarlar",
-                    subtitle = "Google TV sistem ayarları",
+                    title = stringResource(R.string.all_settings_title),
+                    subtitle = stringResource(R.string.all_settings_subtitle),
                     onClick = onOpenAllSettings
                 )
             }
@@ -321,7 +332,7 @@ private fun SleepTimerBlock(
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "Uyku Zamanlayıcısı",
+                text = stringResource(R.string.sleep_timer_title),
                 color = ProColors.TextPrimary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium
@@ -371,7 +382,7 @@ private fun SleepTimerBlock(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "${minutes} dk",
+                            text = stringResource(R.string.minutes_short, minutes),
                             color = if (isSelected) ProColors.Accent else ProColors.TextPrimary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
@@ -409,7 +420,7 @@ private fun SleepTimerBlock(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Zamanlayıcıyı İptal Et",
+                        text = stringResource(R.string.sleep_timer_cancel),
                         color = ProColors.TextSecondary,
                         fontSize = 12.sp
                     )
@@ -440,16 +451,16 @@ private fun WallpaperSettingsBlock(
     val pillShape = remember { RoundedCornerShape(8.dp) }
     val modeOptions = remember {
         listOf(
-            WallpaperMode.GRADIENT to "Düz (degrade)",
-            WallpaperMode.PHOTO to "Fotoğraf",
-            WallpaperMode.SLIDESHOW to "Slayt (her 10 dk değişir)"
+            WallpaperMode.GRADIENT to R.string.wallpaper_mode_gradient,
+            WallpaperMode.PHOTO to R.string.wallpaper_mode_photo,
+            WallpaperMode.SLIDESHOW to R.string.wallpaper_mode_slideshow
         )
     }
 
     val counterLabel = when {
-        wallpaper.photoCount <= 0 -> "Fotoğraf yok"
+        wallpaper.photoCount <= 0 -> stringResource(R.string.wallpaper_count_none)
         wallpaper.hasActivePhoto -> "${wallpaper.currentIndex + 1}/${wallpaper.photoCount}"
-        else -> "${wallpaper.photoCount} fotoğraf"
+        else -> pluralStringResource(R.plurals.wallpaper_count, wallpaper.photoCount, wallpaper.photoCount)
     }
 
     Column(
@@ -472,7 +483,7 @@ private fun WallpaperSettingsBlock(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Arka plan",
+                    text = stringResource(R.string.wallpaper_title),
                     color = ProColors.TextPrimary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium
@@ -488,8 +499,9 @@ private fun WallpaperSettingsBlock(
         Spacer(modifier = Modifier.height(10.dp))
 
         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            modeOptions.forEach { (mode, label) ->
+            modeOptions.forEach { (mode, labelRes) ->
                 val isSelected = wallpaper.mode == mode
+                val label = stringResource(labelRes)
                 Surface(
                     onClick = { onSelectMode(mode) },
                     modifier = Modifier.fillMaxWidth(),
@@ -584,7 +596,7 @@ private fun WallpaperSettingsBlock(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Sonraki fotoğraf",
+                        text = stringResource(R.string.wallpaper_next_photo),
                         color = ProColors.TextPrimary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
@@ -595,9 +607,9 @@ private fun WallpaperSettingsBlock(
 
         val hintText = when {
             wallpaper.mode != WallpaperMode.GRADIENT && wallpaper.photoCount == 0 ->
-                "duvar klasöründe fotoğraf yok — koyu degrade aktif"
+                stringResource(R.string.wallpaper_empty_hint)
             wallpaper.mode == WallpaperMode.SLIDESHOW && wallpaper.photoCount == 1 ->
-                "Tek fotoğraf bulundu; slayt için 2+ fotoğraf ekleyin"
+                stringResource(R.string.wallpaper_single_slideshow_hint)
             wallpaper.hasActivePhoto && !wallpaper.currentFileName.isNullOrBlank() ->
                 wallpaper.currentFileName
             else -> null

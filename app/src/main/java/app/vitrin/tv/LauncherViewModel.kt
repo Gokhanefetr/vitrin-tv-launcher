@@ -202,7 +202,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 )
             }
         } else {
-            showNotice("${app.label} açılamadı")
+            showNotice(str(R.string.notice_app_open_failed, app.label))
         }
     }
 
@@ -266,7 +266,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         val appLabel = _uiState.value.allApps.firstOrNull { it.packageName == packageName }?.label
         commitFavorites(current, keepEditor = false)
         if (appLabel != null) {
-            showNotice("$appLabel favorilerden çıkarıldı")
+            showNotice(str(R.string.notice_removed_from_favorites, appLabel))
         }
     }
 
@@ -281,8 +281,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
         commitFavorites(current, keepEditor = false)
         showNotice(
-            if (added) "${app.label} favorilere eklendi"
-            else "${app.label} favorilerden çıkarıldı"
+            if (added) str(R.string.notice_added_to_favorites, app.label)
+            else str(R.string.notice_removed_from_favorites, app.label)
         )
     }
 
@@ -366,7 +366,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     currentFileName = null
                 )
                 syncFocusedAccentIfGradient()
-                showNotice("duvar klasöründe fotoğraf yok")
+                showNotice(str(R.string.notice_no_wallpapers))
                 return@launch
             }
 
@@ -393,7 +393,10 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     currentIndex = 0,
                     currentFileName = if (image != null) singleFile.name else null
                 )
-                showNotice(if (image != null) "Klasörde tek fotoğraf var" else "Fotoğraf okunamadı")
+                showNotice(
+                    if (image != null) str(R.string.notice_single_wallpaper)
+                    else str(R.string.notice_wallpaper_read_failed)
+                )
                 return@launch
             }
 
@@ -424,7 +427,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     ensureSlideshowLoopRunning()
                 }
             } else {
-                showNotice("Fotoğraf okunamadı")
+                showNotice(str(R.string.notice_wallpaper_read_failed))
             }
         }
     }
@@ -648,32 +651,32 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun selectTvInput(item: TvInputItem) {
         val ok = systemController.openTvInput(item)
         if (!ok) {
-            showNotice("Giriş kaynağı açılamadı")
+            showNotice(str(R.string.notice_input_open_failed))
         }
     }
 
     fun openSystemInputPicker() {
         val ok = systemController.openSystemInputPicker()
         if (!ok) {
-            showNotice("Giriş seçici bulunamadı")
+            showNotice(str(R.string.notice_input_picker_not_found))
         }
     }
 
     fun openSoundSettings() {
         if (!systemController.openSoundSettings()) {
-            showNotice("Ses ayarları açılamadı")
+            showNotice(str(R.string.notice_sound_settings_failed))
         }
     }
 
     fun openNetworkSettings() {
         if (!systemController.openNetworkSettings()) {
-            showNotice("Ağ ayarları açılamadı")
+            showNotice(str(R.string.notice_network_settings_failed))
         }
     }
 
     fun openAllSettings() {
         if (!systemController.openAllSettings()) {
-            showNotice("Ayarlar açılamadı")
+            showNotice(str(R.string.notice_settings_failed))
         }
     }
 
@@ -684,7 +687,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     it.copy(
                         sleepTimer = SleepTimerState(
                             activeMinutes = result.minutes,
-                            statusNote = "${result.minutes} dk ekran zaman aşımı ayarlandı"
+                            statusNote = str(R.string.sleep_timer_applied, result.minutes)
                         )
                     )
                 }
@@ -699,7 +702,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     it.copy(
                         sleepTimer = SleepTimerState(
                             activeMinutes = null,
-                            statusNote = "Sistem uyku / güç ayarları açıldı"
+                            statusNote = str(R.string.sleep_timer_opened_settings)
                         )
                     )
                 }
@@ -717,6 +720,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 delay(WeatherRepository.CACHE_TTL_MS)
             }
         }
+    }
+
+    private fun str(resId: Int, vararg formatArgs: Any): String {
+        val app = getApplication<Application>()
+        return if (formatArgs.isEmpty()) app.getString(resId) else app.getString(resId, *formatArgs)
     }
 
     private fun showNotice(message: String) {

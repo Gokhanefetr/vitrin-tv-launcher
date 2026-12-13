@@ -22,8 +22,7 @@ data class AppVisuals(
 data class WeatherState(
     val temperatureC: Int? = null,
     val weatherCode: Int = -1,
-    val isDay: Boolean = true,
-    val conditionText: String = ""
+    val isDay: Boolean = true
 ) {
     val hasData: Boolean get() = temperatureC != null
 }

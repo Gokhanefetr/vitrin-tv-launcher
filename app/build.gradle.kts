@@ -21,7 +21,7 @@ fun buildConfigString(value: String): String {
 val weatherCity = localProps.getProperty("weather.city")
     ?.trim()
     .takeUnless { it.isNullOrEmpty() }
-    ?: "İstanbul"
+    ?: "Istanbul"
 val weatherLat = localProps.getProperty("weather.lat")
     ?.trim()
     ?.takeIf { it.toDoubleOrNull() != null }
@@ -39,8 +39,8 @@ android {
         applicationId = "app.vitrin.tv"
         minSdk = 28
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.0"
 
         buildConfigField("String", "WEATHER_CITY", buildConfigString(weatherCity))
         buildConfigField("String", "WEATHER_LAT", buildConfigString(weatherLat))

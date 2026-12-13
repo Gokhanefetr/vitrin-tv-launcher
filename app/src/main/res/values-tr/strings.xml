@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vitrin</string>
+    <string name="fallback_settings_label">Ayarlar</string>
+
+    <!-- Home Screen -->
+    <string name="continue_label">DEVAM ET</string>
+    <string name="continue_press_ok">Açmak için OK</string>
+    <string name="favorites_title">Favoriler</string>
+    <string name="favorites_edit_hint">Düzenlemek için uzun bas</string>
+    <string name="favorites_empty_hint">Favori eklemek için Tüm Uygulamalar\'ı açıp bir uygulamaya uzun basın.</string>
+    <string name="all_apps_button">Tüm uygulamalar</string>
+    <string name="quick_settings_button">Hızlı ayarlar</string>
+    <string name="minutes_short">%1$d dk</string>
+    <string name="cd_favorite">Favori</string>
+
+    <!-- All Apps Overlay -->
+    <string name="all_apps_title">Tüm Uygulamalar</string>
+    <string name="all_apps_hint">Favori ekle / çıkar: Uzun bas  •  Kapat: Geri</string>
+    <string name="all_apps_empty">Yüklü uygulama bulunamadı</string>
+
+    <!-- Favorite Action Dialog -->
+    <string name="favorite_edit_subtitle">Favori düzenleme</string>
+    <string name="action_move_left">Sola taşı</string>
+    <string name="action_move_right">Sağa taşı</string>
+    <string name="action_remove_favorite">Favoriden çıkar</string>
+    <string name="action_cancel">Vazgeç</string>
+
+    <!-- Quick Settings Drawer -->
+    <string name="quick_settings_title">Hızlı Ayarlar</string>
+    <string name="quick_settings_close_hint">Kapatmak için Geri tuşuna bas</string>
+    <string name="section_input_source">GİRİŞ KAYNAĞI</string>
+    <string name="input_subtitle_external">Harici giriş</string>
+    <string name="input_subtitle_live_tv">Canlı TV / Uydu</string>
+    <string name="input_system_picker_title">Sistem Giriş Seçicisi</string>
+    <string name="input_system_picker_subtitle">Tüm HDMI / Uydu kaynakları</string>
+    <string name="input_select_title">Giriş Kaynağı Seç</string>
+    <string name="input_select_subtitle">HDMI / Uydu sistem seçicisini aç</string>
+    <string name="section_wallpaper">ARKA PLAN</string>
+    <string name="section_system">SİSTEM</string>
+    <string name="sound_settings_title">Ses Ayarları</string>
+    <string name="sound_volume_format">Medya sesi: %%%1$d</string>
+    <string name="sound_settings_subtitle">Ses çıkışı ve düzey</string>
+    <string name="network_settings_title">Ağ Ayarları</string>
+    <string name="network_settings_subtitle">Wi-Fi ve Ethernet</string>
+    <string name="all_settings_title">Tüm Ayarlar</string>
+    <string name="all_settings_subtitle">Google TV sistem ayarları</string>
+    <string name="sleep_timer_title">Uyku Zamanlayıcısı</string>
+    <string name="sleep_timer_cancel">Zamanlayıcıyı İptal Et</string>
+
+    <!-- Wallpaper Settings -->
+    <string name="wallpaper_title">Arka plan</string>
+    <string name="wallpaper_mode_gradient">Düz (degrade)</string>
+    <string name="wallpaper_mode_photo">Fotoğraf</string>
+    <string name="wallpaper_mode_slideshow">Slayt (her 10 dk değişir)</string>
+    <string name="wallpaper_count_none">Fotoğraf yok</string>
+    <plurals name="wallpaper_count">
+        <item quantity="one">%1$d fotoğraf</item>
+        <item quantity="other">%1$d fotoğraf</item>
+    </plurals>
+    <string name="wallpaper_next_photo">Sonraki fotoğraf</string>
+    <string name="wallpaper_empty_hint">wallpapers klasöründe fotoğraf yok — koyu degrade aktif</string>
+    <string name="wallpaper_single_slideshow_hint">Tek fotoğraf bulundu; slayt için 2+ fotoğraf ekleyin</string>
+
+    <!-- System Telemetry & Input Types -->
+    <string name="network_offline">Çevrimdışı</string>
+    <string name="network_ethernet_connected">Ethernet bağlı</string>
+    <string name="network_wifi_connected">Wi-Fi bağlı</string>
+    <string name="network_connected">Bağlı</string>
+    <string name="input_type_hdmi">HDMI</string>
+    <string name="input_type_tuner">Uydu / Canlı TV</string>
+    <string name="input_type_display_port">DisplayPort</string>
+    <string name="input_type_composite">AV / Kompozit</string>
+    <string name="input_type_component">Komponent</string>
+    <string name="input_type_vga">VGA</string>
+    <string name="input_type_generic">Giriş</string>
+
+    <!-- Notices & Sleep Timer Status -->
+    <string name="notice_app_open_failed">%1$s açılamadı</string>
+    <string name="notice_added_to_favorites">%1$s favorilere eklendi</string>
+    <string name="notice_removed_from_favorites">%1$s favorilerden çıkarıldı</string>
+    <string name="notice_no_wallpapers">wallpapers klasöründe fotoğraf yok</string>
+    <string name="notice_single_wallpaper">Klasörde tek fotoğraf var</string>
+    <string name="notice_wallpaper_read_failed">Fotoğraf okunamadı</string>
+    <string name="notice_input_open_failed">Giriş kaynağı açılamadı</string>
+    <string name="notice_input_picker_not_found">Giriş seçici bulunamadı</string>
+    <string name="notice_sound_settings_failed">Ses ayarları açılamadı</string>
+    <string name="notice_network_settings_failed">Ağ ayarları açılamadı</string>
+    <string name="notice_settings_failed">Ayarlar açılamadı</string>
+    <string name="sleep_timer_applied">%1$d dk ekran zaman aşımı ayarlandı</string>
+    <string name="sleep_timer_opened_settings">Sistem uyku / güç ayarları açıldı</string>
+
+    <!-- Weather Conditions (WMO) -->
+    <string name="weather_clear">Açık</string>
+    <string name="weather_mainly_clear">Az bulutlu</string>
+    <string name="weather_partly_cloudy">Parçalı bulutlu</string>
+    <string name="weather_overcast">Kapalı</string>
+    <string name="weather_foggy">Sisli</string>
+    <string name="weather_drizzle">Çiseleme</string>
+    <string name="weather_rain">Yağmurlu</string>
+    <string name="weather_snow">Karlı</string>
+    <string name="weather_showers">Sağanak</string>
+    <string name="weather_snow_showers">Kar sağanağı</string>
+    <string name="weather_thunderstorm">Fırtına</string>
+</resources>

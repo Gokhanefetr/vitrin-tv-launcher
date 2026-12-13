@@ -27,6 +27,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,7 @@ import androidx.tv.material3.Glow
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import app.vitrin.tv.R
 import app.vitrin.tv.data.AppItem
 import app.vitrin.tv.data.AppVisuals
 import app.vitrin.tv.ui.theme.ProColors
@@ -163,7 +165,7 @@ fun ContinueCard(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = "DEVAM ET",
+                        text = stringResource(R.string.continue_label),
                         color = ProColors.Accent,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -193,7 +195,7 @@ fun ContinueCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Açmak için OK",
+                            text = stringResource(R.string.continue_press_ok),
                             color = ProColors.TextPrimarySoft,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium

@@ -1,4 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vitrin</string>
+    <string name="fallback_settings_label">Settings</string>
+
+    <!-- Home Screen -->
+    <string name="continue_label">CONTINUE</string>
+    <string name="continue_press_ok">Press OK to open</string>
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_edit_hint">Long-press to edit</string>
+    <string name="favorites_empty_hint">Open All Apps and long-press an app to add it to Favorites.</string>
+    <string name="all_apps_button">All apps</string>
+    <string name="quick_settings_button">Quick settings</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="cd_favorite">Favorite</string>
+
+    <!-- All Apps Overlay -->
+    <string name="all_apps_title">All Apps</string>
+    <string name="all_apps_hint">Long-press to favorite  •  Back to close</string>
+    <string name="all_apps_empty">No installed apps found</string>
+
+    <!-- Favorite Action Dialog -->
+    <string name="favorite_edit_subtitle">Edit favorite</string>
+    <string name="action_move_left">Move left</string>
+    <string name="action_move_right">Move right</string>
+    <string name="action_remove_favorite">Remove from favorites</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Quick Settings Drawer -->
+    <string name="quick_settings_title">Quick Settings</string>
+    <string name="quick_settings_close_hint">Press Back to close</string>
+    <string name="section_input_source">INPUT SOURCE</string>
+    <string name="input_subtitle_external">External input</string>
+    <string name="input_subtitle_live_tv">Live TV / Satellite</string>
+    <string name="input_system_picker_title">System Input Picker</string>
+    <string name="input_system_picker_subtitle">All HDMI / TV sources</string>
+    <string name="input_select_title">Select Input Source</string>
+    <string name="input_select_subtitle">Open HDMI / TV input picker</string>
+    <string name="section_wallpaper">WALLPAPER</string>
+    <string name="section_system">SYSTEM</string>
+    <string name="sound_settings_title">Sound Settings</string>
+    <string name="sound_volume_format">Media volume: %1$d%%</string>
+    <string name="sound_settings_subtitle">Audio output and level</string>
+    <string name="network_settings_title">Network Settings</string>
+    <string name="network_settings_subtitle">Wi-Fi and Ethernet</string>
+    <string name="all_settings_title">All Settings</string>
+    <string name="all_settings_subtitle">Android TV system settings</string>
+    <string name="sleep_timer_title">Sleep Timer</string>
+    <string name="sleep_timer_cancel">Cancel Timer</string>
+
+    <!-- Wallpaper Settings -->
+    <string name="wallpaper_title">Wallpaper</string>
+    <string name="wallpaper_mode_gradient">Solid (gradient)</string>
+    <string name="wallpaper_mode_photo">Photo</string>
+    <string name="wallpaper_mode_slideshow">Slideshow (every 10 min)</string>
+    <string name="wallpaper_count_none">No photos</string>
+    <plurals name="wallpaper_count">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <string name="wallpaper_next_photo">Next photo</string>
+    <string name="wallpaper_empty_hint">No photos in wallpapers folder — dark gradient active</string>
+    <string name="wallpaper_single_slideshow_hint">Only 1 photo found; add 2+ photos for slideshow</string>
+
+    <!-- System Telemetry & Input Types -->
+    <string name="network_offline">Offline</string>
+    <string name="network_ethernet_connected">Ethernet connected</string>
+    <string name="network_wifi_connected">Wi-Fi connected</string>
+    <string name="network_connected">Connected</string>
+    <string name="input_type_hdmi">HDMI</string>
+    <string name="input_type_tuner">Live TV / Satellite</string>
+    <string name="input_type_display_port">DisplayPort</string>
+    <string name="input_type_composite">AV / Composite</string>
+    <string name="input_type_component">Component</string>
+    <string name="input_type_vga">VGA</string>
+    <string name="input_type_generic">Input</string>
+
+    <!-- Notices & Sleep Timer Status -->
+    <string name="notice_app_open_failed">Could not open %1$s</string>
+    <string name="notice_added_to_favorites">Added %1$s to favorites</string>
+    <string name="notice_removed_from_favorites">Removed %1$s from favorites</string>
+    <string name="notice_no_wallpapers">No photos in wallpapers folder</string>
+    <string name="notice_single_wallpaper">Only one photo in folder</string>
+    <string name="notice_wallpaper_read_failed">Could not read photo</string>
+    <string name="notice_input_open_failed">Could not open input source</string>
+    <string name="notice_input_picker_not_found">Input picker not found</string>
+    <string name="notice_sound_settings_failed">Could not open sound settings</string>
+    <string name="notice_network_settings_failed">Could not open network settings</string>
+    <string name="notice_settings_failed">Could not open settings</string>
+    <string name="sleep_timer_applied">Screen timeout set to %1$d min</string>
+    <string name="sleep_timer_opened_settings">Opened system sleep / power settings</string>
+
+    <!-- Weather Conditions (WMO) -->
+    <string name="weather_clear">Clear</string>
+    <string name="weather_mainly_clear">Mainly clear</string>
+    <string name="weather_partly_cloudy">Partly cloudy</string>
+    <string name="weather_overcast">Overcast</string>
+    <string name="weather_foggy">Foggy</string>
+    <string name="weather_drizzle">Drizzle</string>
+    <string name="weather_rain">Rain</string>
+    <string name="weather_snow">Snow</string>
+    <string name="weather_showers">Showers</string>
+    <string name="weather_snow_showers">Snow showers</string>
+    <string name="weather_thunderstorm">Thunderstorm</string>
 </resources>

@@ -1,6 +1,8 @@
 package app.vitrin.tv.data
 
+import androidx.annotation.StringRes
 import app.vitrin.tv.BuildConfig
+import app.vitrin.tv.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -15,8 +17,7 @@ class WeatherRepository(private val prefs: LauncherPrefs) {
         return WeatherState(
             temperatureC = cached.temperatureC,
             weatherCode = cached.weatherCode,
-            isDay = cached.isDay,
-            conditionText = mapWmoToTurkish(cached.weatherCode)
+            isDay = cached.isDay
         )
     }
 
@@ -58,8 +59,7 @@ class WeatherRepository(private val prefs: LauncherPrefs) {
                 WeatherState(
                     temperatureC = tempC,
                     weatherCode = weatherCode,
-                    isDay = isDay,
-                    conditionText = mapWmoToTurkish(weatherCode)
+                    isDay = isDay
                 )
             } finally {
                 connection.disconnect()
@@ -74,19 +74,20 @@ class WeatherRepository(private val prefs: LauncherPrefs) {
                 "?latitude=${BuildConfig.WEATHER_LAT}&longitude=${BuildConfig.WEATHER_LON}" +
                 "&current=temperature_2m,weather_code,is_day&timezone=auto"
 
-        fun mapWmoToTurkish(code: Int): String = when (code) {
-            0 -> "Açık"
-            1 -> "Az bulutlu"
-            2 -> "Parçalı bulutlu"
-            3 -> "Kapalı"
-            45, 48 -> "Sisli"
-            51, 53, 55, 56, 57 -> "Çiseleme"
-            61, 63, 65, 66, 67 -> "Yağmurlu"
-            71, 73, 75, 77 -> "Karlı"
-            80, 81, 82 -> "Sağanak"
-            85, 86 -> "Kar sağanağı"
-            95, 96, 99 -> "Fırtına"
-            else -> ""
+        @StringRes
+        fun conditionResForWmo(code: Int): Int? = when (code) {
+            0 -> R.string.weather_clear
+            1 -> R.string.weather_mainly_clear
+            2 -> R.string.weather_partly_cloudy
+            3 -> R.string.weather_overcast
+            45, 48 -> R.string.weather_foggy
+            51, 53, 55, 56, 57 -> R.string.weather_drizzle
+            61, 63, 65, 66, 67 -> R.string.weather_rain
+            71, 73, 75, 77 -> R.string.weather_snow
+            80, 81, 82 -> R.string.weather_showers
+            85, 86 -> R.string.weather_snow_showers
+            95, 96, 99 -> R.string.weather_thunderstorm
+            else -> null
         }
     }
 }

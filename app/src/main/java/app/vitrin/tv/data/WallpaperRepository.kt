@@ -27,25 +27,43 @@ class WallpaperRepository(context: Context) {
     private val appContext = context.applicationContext
 
     suspend fun scanWallpapers(): List<WallpaperFile> = withContext(Dispatchers.IO) {
-        val dir = ensureWallpaperDir() ?: return@withContext emptyList()
-        val files = dir.listFiles() ?: return@withContext emptyList()
-        files.asSequence()
-            .filter { file ->
-                file.isFile &&
-                    !file.name.startsWith(".") &&
-                    file.length() > 0L &&
-                    file.extension.lowercase(Locale.ROOT) in SUPPORTED_EXTENSIONS
+        val primaryDir = ensureWallpaperDir() ?: return@withContext emptyList()
+        val legacyDir = primaryDir.parentFile
+            ?.let { File(it, LEGACY_WALLPAPER_DIR_NAME) }
+            ?.takeIf { it.isDirectory && it.absolutePath != primaryDir.absolutePath }
+
+        val seenPaths = HashSet<String>()
+        val collected = ArrayList<WallpaperFile>()
+
+        listOfNotNull(primaryDir, legacyDir).forEach { dir ->
+            val files = dir.listFiles() ?: return@forEach
+            for (file in files) {
+                if (!file.isFile ||
+                    file.name.startsWith(".") ||
+                    file.length() <= 0L ||
+                    file.extension.lowercase(Locale.ROOT) !in SUPPORTED_EXTENSIONS
+                ) {
+                    continue
+                }
+                val path = file.absolutePath
+                if (seenPaths.add(path)) {
+                    collected.add(
+                        WallpaperFile(
+                            file = file,
+                            path = path,
+                            name = file.name,
+                            lastModified = file.lastModified()
+                        )
+                    )
+                }
             }
-            .sortedBy { it.name.lowercase(Locale.ROOT) }
-            .map { file ->
-                WallpaperFile(
-                    file = file,
-                    path = file.absolutePath,
-                    name = file.name,
-                    lastModified = file.lastModified()
-                )
-            }
-            .toList()
+        }
+
+        collected.sortWith(
+            compareBy<WallpaperFile> { it.name.lowercase(Locale.ROOT) }
+                .thenBy { it.path }
+        )
+        collected
     }
 
     suspend fun decodeWallpaper(entry: WallpaperFile): WallpaperImage? = withContext(Dispatchers.IO) {
@@ -224,7 +242,8 @@ class WallpaperRepository(context: Context) {
     }
 
     companion object {
-        const val WALLPAPER_DIR_NAME = "duvar"
+        const val WALLPAPER_DIR_NAME = "wallpapers"
+        const val LEGACY_WALLPAPER_DIR_NAME = "duvar"
         private const val MIN_WIDTH = 640
         private const val MIN_HEIGHT = 360
         private const val MAX_WIDTH = 1920

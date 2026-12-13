@@ -24,10 +24,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import app.vitrin.tv.R
 import app.vitrin.tv.data.AppItem
 import app.vitrin.tv.data.AppVisuals
 import app.vitrin.tv.ui.theme.ProColors
@@ -73,7 +75,7 @@ fun AllAppsOverlay(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Tüm Uygulamalar",
+                        text = stringResource(R.string.all_apps_title),
                         color = ProColors.TextPrimary,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.SemiBold
@@ -94,7 +96,7 @@ fun AllAppsOverlay(
                 }
 
                 Text(
-                    text = "Favori ekle / çıkar: Uzun bas  •  Kapat: Geri",
+                    text = stringResource(R.string.all_apps_hint),
                     color = ProColors.TextSecondary,
                     fontSize = 12.sp
                 )
@@ -108,7 +110,7 @@ fun AllAppsOverlay(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Yüklü uygulama bulunamadı",
+                        text = stringResource(R.string.all_apps_empty),
                         color = ProColors.TextSecondary,
                         fontSize = 16.sp
                     )

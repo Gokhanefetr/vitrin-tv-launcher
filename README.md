@@ -1,165 +1,155 @@
-# Vitrin — Android TV için reklamsız, hızlı ve şık ana ekran
+<p align="center">
+  <strong>English</strong> | <a href="README.tr.md">Türkçe</a>
+</p>
 
-![Vitrin ana ekran](docs/ekran.png)
+<h1 align="center">Vitrin</h1>
 
-**Vitrin**, Android TV ve Google TV cihazlar için geliştirilmiş; reklam, öneri kalabalığı ve ağır animasyonlar olmadan doğrudan izlemek istediğin içeriğe odaklanan hafif bir ana ekran (launcher) uygulamasıdır.
+<p align="center">
+  Fast, ad-free home screen for Android TV and Google TV.
+</p>
 
-## Özellikler
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
+  <a href="https://github.com/Gokhanefetr/vitrin-tv-launcher/releases/latest"><img src="https://img.shields.io/github/v/release/Gokhanefetr/vitrin-tv-launcher?label=release" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/Platform-Android%20TV%20%7C%20Google%20TV-3DDC84?logo=android&logoColor=white" alt="Android TV">
+  <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-TV%20Material3-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/minSdk-28%20(Android%209)-555555" alt="minSdk 28">
+</p>
 
-- **Devam et kartı:** Son açtığın uygulamayı ana ekranın merkezinde büyük kart olarak öne çıkarır; tek `OK` tuşuyla kaldığın yerden devam edersin.
-- **Favoriler satırı:** 16:9 büyük TV kutucukları. Uzun basarak (veya kumandada `MENU` tuşuyla) sola/sağa taşıyabilir ya da favoriden çıkarabilirsin.
-- **Canlı saat ve hava durumu:** Üst şeritte Türkçe saat/tarih ve Open-Meteo üzerinden (kayıt ve anahtar gerektirmeden) anlık sıcaklık ve hava durumu bilgisi. 30 dakika önbellekli çalışır; internet yoksa son değeri korur, hata ekranı göstermez.
-- **Hızlı ayarlar paneli:** Sağdan kayan çekmece içinde giriş kaynakları (HDMI / Uydu), arka plan seçimi, ses düzeyi, uyku zamanlayıcısı (`15 / 30 / 60 / 90 dk`), ağ durumu ve sistem ayarlarına tek tıkla erişim.
-- **Fotoğraflı ve slayt arka plan:** Düz koyu degrade (odaktaki uygulamanın renginden hafif ortam tonuyla), tek fotoğraf veya her 10 dakikada bir yumuşak geçişle değişen slayt modu.
-- **Kumanda (D-pad) odaklı tasarım:** Tüm ekranlar ve paneller TV kumandası için tasarlanmıştır. Geri tuşu açık panelleri kapatır, ana ekrandan yanlışlıkla çıkmaz.
-- **R8 + Baseline Profile ile yüksek hız:** Jetpack Compose for TV, tam R8 kod/kaynak küçültme ve gömülü ART Baseline Profile ile ~1,8 MB tek DEX boyutunda hızlı açılış ve akıcı gezinme.
+<p align="center">
+  <img src="docs/screenshot.png" alt="Vitrin home screen on Android TV" width="100%">
+</p>
 
-## Performans Notu
+---
 
-Gerçek bir Google TV cihazında (Android 14) fotoğraf arka planı aktifken yapılan `dumpsys gfxinfo` ölçümünde:
+## Why Vitrin?
 
-- **Takılan kare (janky frames):** `%4,4`
-- **Medyan kare süresi (50. yüzdelik):** `22 ms`
+- **No ads or recommendation clutter:** Launches straight into your apps without sponsored rows, auto-playing trailers, or promotional banners.
+- **Built for TV remotes:** Designed around D-pad navigation with clear focus states, instant Back handling, and zero accidental exits from the home screen.
+- **Smooth photo wallpapers:** Custom backgrounds are pre-composited once off the UI thread so browsing favorites stays fluid even on modest TV hardware.
+- **Open source and privacy-minded:** No accounts, no telemetry, and no API keys required. Weather uses keyless Open-Meteo requests with offline caching.
 
-Fotoğraflar `Dispatchers.IO` üzerinde ekran çözünürlüğünde (en fazla `1920×1080`) okunabilirlik katmanıyla tek seferde `RGB_565` bitmap olarak hazırlanır ve odak değişimlerinde arka plan yeniden oluşturulmadan izole GPU katmanında çizilir.
+## Features
 
-## Kurulum
+- **Continue card:** Highlights your most recently opened app at the top of the home screen so a single `OK` press picks up where you left off.
+- **Favorites row:** Large 16:9 TV tiles. Long-press `OK` (or press `MENU` on the remote) to move tiles left/right or remove them.
+- **All Apps overlay:** 5-column alphabetically sorted grid of Leanback and standard apps with a favorite badge and quick long-press toggling.
+- **Quick Settings drawer:** Slide-over panel for TV input sources (HDMI / Live TV), wallpaper mode switching, audio volume and sound settings, sleep timer (`15 / 30 / 60 / 90 min`), network status, and Android TV system settings.
+- **Ambient gradient, photo, and slideshow wallpapers:** Choose between a dark ambient gradient tinted by the focused app, a single custom photo, or a 10-minute crossfade slideshow.
+- **Locale-aware clock, date, and weather:** Displays time and date in your device locale alongside cached Open-Meteo temperature and weather conditions. Falls back silently when offline.
+- **Bilingual UI:** Automatically adapts to English (default) and Turkish based on the device language.
 
-1. **Releases** sayfasından en güncel `vitrin.apk` dosyasını indir.
-2. TV'de USB/Ağ hata ayıklamayı açıp bilgisayardan ADB ile bağlan ve uygulamayı kur:
+## Performance
+
+Measured on a real **Google TV (Android 14)** device with photo wallpaper mode active using `adb shell dumpsys gfxinfo app.vitrin.tv`:
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| Janky frames | **4.4%** | Photo wallpaper mode active during D-pad navigation |
+| Median frame time (50th percentile) | **22 ms** | Real Google TV (Android 14) |
+| Release APK size | **~1.8 MB** | Single DEX with R8 full mode, resource shrinking, and embedded ART Baseline Profile |
+
+Wallpapers are decoded on `Dispatchers.IO`, center-cropped to screen resolution (up to `1920×1080`), and baked once with their readability scrim into an opaque `RGB_565` bitmap. The wallpaper layer is isolated from focus state so D-pad navigation does not recompose the background.
+
+## Installation
+
+> **Note on APK signing:** Prebuilt APKs published under [Releases](https://github.com/Gokhanefetr/vitrin-tv-launcher/releases) are currently **debug-signed** (Android's standard debug keystore). Because of this, you may need to uninstall a previous build signed with a different key before installing, or build and sign your own APK from source.
+
+1. Download the latest `vitrin-*.apk` from the [Releases](https://github.com/Gokhanefetr/vitrin-tv-launcher/releases) page.
+2. Enable **Developer options** and **USB / Network debugging** on your Android TV / Google TV device.
+3. Connect over ADB and install the APK:
 
 ```bash
-adb install vitrin.apk
+adb connect <TV_IP>:5555
+adb install vitrin-1.3.0.apk
 ```
 
-3. Vitrin'i varsayılan ana ekran (Home) olarak ayarla:
+## Set as Default Launcher / Revert
+
+Set Vitrin as the default Home screen:
 
 ```bash
 adb shell cmd package set-home-activity app.vitrin.tv/.MainActivity
 ```
 
-### Varsayılan Ana Ekrana Geri Dönme
-
-İstediğin zaman Google TV / Android TV'nin kendi ana ekranına tek komutla dönebilirsin:
+Revert to the stock launcher at any time:
 
 ```bash
-# Google TV için
+# Google TV
 adb shell cmd package set-home-activity com.google.android.apps.tv.launcherx/.home.HomeActivity
 
-# Klasik Android TV için
+# Classic Android TV
 adb shell cmd package set-home-activity com.google.android.tvlauncher/.MainActivity
 ```
 
-Alternatif olarak Vitrin'i kaldırdığında sistem otomatik olarak önceki varsayılan ana ekrana döner:
+Uninstalling Vitrin also restores the previous default launcher automatically:
 
 ```bash
 adb uninstall app.vitrin.tv
 ```
 
-## Kendi Fotoğrafını Ekleme
+## Custom Wallpapers
 
-Depolama izni gerekmeden kendi duvar kağıtlarını (`.jpg`, `.jpeg`, `.png`, `.webp`) uygulamanın özel klasörüne gönderebilirsin:
+Vitrin reads custom wallpapers (`.jpg`, `.jpeg`, `.png`, `.webp`) from its app-specific external directory, requiring no extra storage permissions:
 
 ```bash
-adb push foto.jpg /sdcard/Android/data/app.vitrin.tv/files/duvar/
+adb push photo.jpg /sdcard/Android/data/app.vitrin.tv/files/wallpapers/
 ```
 
-1. Klasör, Vitrin ilk kez açıldığında otomatik olarak oluşturulur (henüz yoksa `adb shell mkdir -p /sdcard/Android/data/app.vitrin.tv/files/duvar` ile oluşturabilirsin).
-2. Ana ekranda **Hızlı ayarlar → Arka plan** bölümünden **Fotoğraf** veya **Slayt (her 10 dk değişir)** modunu seç.
-3. En iyi görünüm için 16:9 yatay fotoğraflar önerilir.
+1. The `wallpapers` folder is created automatically on first launch (or create it manually with `adb shell mkdir -p /sdcard/Android/data/app.vitrin.tv/files/wallpapers`).
+2. Open **Quick settings → Wallpaper** on the home screen and choose **Photo** or **Slideshow (every 10 min)**.
+3. 16:9 landscape images are recommended for best framing.
 
-## Hava Durumu Konumu Ayarı
+> **Backward compatibility:** If you already placed photos in the legacy `duvar` folder (`/sdcard/Android/data/app.vitrin.tv/files/duvar/`), Vitrin continues to read them automatically.
 
-Konum bilgisi kaynak kodda sabit değildir. `local.properties` dosyasında özel bir değer verilmezse varsayılan olarak **İstanbul (`41.01`, `28.97`)** kullanılır.
+## Configuration (Weather Location)
 
-Kendi şehrini tanımlamak için proje kökündeki `local.properties` dosyasına (bu dosya `.gitignore` içindedir, sürüme girmez) şu satırları ekle ve yeniden derle:
+No personal location is hardcoded in the repository. When no override is provided, Vitrin defaults to **Istanbul (`41.01`, `28.97`)**.
+
+To configure your own city before building, add these properties to `local.properties` in the project root (ignored by Git):
 
 ```properties
-weather.city=Ankara
-weather.lat=39.93
-weather.lon=32.85
+weather.city=London
+weather.lat=51.507
+weather.lon=-0.128
 ```
 
-Değerler derleme sırasında `BuildConfig.WEATHER_CITY`, `BuildConfig.WEATHER_LAT` ve `BuildConfig.WEATHER_LON` alanlarına aktarılır.
+These values are injected at compile time into `BuildConfig.WEATHER_CITY`, `BuildConfig.WEATHER_LAT`, and `BuildConfig.WEATHER_LON`. Weather data is fetched from [Open-Meteo](https://open-meteo.com/) with `timezone=auto` and cached locally for 30 minutes.
 
-## Kaynaktan Derleme
+## Build from Source
 
-Gereksinimler: **JDK 17+** ve **Android SDK** (`compileSdk 36`, `minSdk 28`).
+Requirements: **JDK 17+** and **Android SDK** (`compileSdk 36`, `minSdk 28`).
+
+Linux / macOS:
 
 ```bash
 ./gradlew assembleRelease
 ```
 
-Windows PowerShell üzerinde:
+Windows PowerShell:
 
 ```powershell
 .\gradlew.bat assembleRelease
 ```
 
-Derlenen APK dosyası `app/build/outputs/apk/release/app-release.apk` yolunda oluşur.
+The compiled APK is generated at `app/build/outputs/apk/release/app-release.apk`.
 
-## Yol Haritası
+## Roadmap
 
-- [ ] Uygulama içi ayarlardan şehir/koordinat seçimi
-- [ ] İngilizce / Türkçe çoklu dil desteği
-- [ ] Üst şeritte saat ve hava durumunu isteğe bağlı gizleme
-- [ ] Kişiselleştirilebilir kart yoğunluğu ve favori grupları
+- [x] English and Turkish localization (`values` / `values-tr`)
+- [x] Standard `wallpapers` directory with legacy `duvar` compatibility
+- [ ] In-app city and coordinate picker for weather
+- [ ] Optional toggle to hide clock and weather in the top bar
+- [ ] Configurable tile density and custom favorite groups
+- [ ] Release signing key setup for seamless Play/GitHub upgrades
 
-## Katkı
+## Contributing
 
-Hata bildirimleri, özellik önerileri ve Pull Request'ler memnuniyetle karşılanır. Değişiklik göndermeden önce `./gradlew assembleRelease` komutunun hatasız tamamlandığından emin ol.
+Bug reports, feature ideas, and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before getting started. To report a security vulnerability privately, see [SECURITY.md](SECURITY.md).
 
----
+## License
 
-## Lisans
+Copyright (C) 2026 Gokhanefetr.
 
-Copyright (C) 2026 Gokhanefetr. Vitrin [GNU GPL v3.0](LICENSE) ile lisanslanmıştır: kodu kullanabilir, inceleyebilir ve geliştirebilirsin; ancak Vitrin'den türetilen ve dağıtılan her uygulama da kaynak koduyla birlikte GPL-3.0 altında açık olmalı ve orijinal projeye atıf yapmalıdır. Kapalı kaynak/ücretli kopyalar lisansı ihlal eder.
-
-## English
-
-**Vitrin** is a clean, ad-free, fast, and remote-first launcher for Android TV and Google TV, built with Jetpack Compose for TV.
-
-### Highlights
-
-- **Continue card:** Jump straight back into your last opened app with a single `OK` press.
-- **Favorites row:** 16:9 TV tiles with long-press (or remote `MENU`) reordering and management.
-- **Clock & weather:** Live date/time and keyless Open-Meteo weather with 30-minute caching and silent offline fallback.
-- **Quick settings drawer:** Slide-over access to TV inputs (HDMI / Live TV), wallpaper modes, volume, sleep timer, network status, and system settings.
-- **Photo & slideshow wallpapers:** Supports dark ambient gradient, single photo, and 10-minute crossfade slideshow modes.
-- **Performance:** Optimized with R8 full mode, resource shrinking, and an embedded ART Baseline Profile (~1.8 MB single-DEX APK). Measured at **4.4% janky frames** and **22 ms median frame time** in photo mode on a real Google TV device.
-
-### Installation & Usage
-
-```bash
-# Install APK from Releases
-adb install vitrin.apk
-
-# Set Vitrin as the default Home launcher
-adb shell cmd package set-home-activity app.vitrin.tv/.MainActivity
-
-# Push custom wallpapers (.jpg, .jpeg, .png, .webp) - "duvar" means "wallpaper"
-adb push photo.jpg /sdcard/Android/data/app.vitrin.tv/files/duvar/
-
-# Revert to Google TV default launcher
-adb shell cmd package set-home-activity com.google.android.apps.tv.launcherx/.home.HomeActivity
-```
-
-### Weather Location & Building
-
-By default, Vitrin uses **Istanbul (`41.01`, `28.97`)**. To set your own city before building, add the following to your local `local.properties` (ignored by Git):
-
-```properties
-weather.city=Istanbul
-weather.lat=41.01
-weather.lon=28.97
-```
-
-Then build the release APK with JDK 17+ and Android SDK (`compileSdk 36`):
-
-```bash
-./gradlew assembleRelease
-```
-
-### License
-
-Copyright (C) 2026 Gokhanefetr. Licensed under the [GNU GPL v3.0](LICENSE): you may use, study and modify Vitrin, but any distributed derivative must also be released as open source under GPL-3.0 with credit to the original project.
+Vitrin is licensed under the [GNU General Public License v3.0](LICENSE). You are free to use, study, modify, and redistribute it under the terms of the GPL-3.0; any distributed derivative must also be released as open source under GPL-3.0 with attribution to the original project.

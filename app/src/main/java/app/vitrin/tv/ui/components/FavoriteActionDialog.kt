@@ -29,6 +29,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -40,6 +41,7 @@ import androidx.tv.material3.Glow
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import app.vitrin.tv.R
 import app.vitrin.tv.data.AppItem
 import app.vitrin.tv.ui.theme.ProColors
 
@@ -85,7 +87,7 @@ fun FavoriteActionDialog(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = "Favori düzenleme",
+                text = stringResource(R.string.favorite_edit_subtitle),
                 color = ProColors.TextSecondary,
                 fontSize = 12.sp
             )
@@ -98,7 +100,7 @@ fun FavoriteActionDialog(
                 assignedInitialFocus = true
                 DialogOptionButton(
                     icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                    label = "Sola taşı",
+                    label = stringResource(R.string.action_move_left),
                     onClick = onMoveLeft,
                     modifier = Modifier.focusRequester(firstFocus)
                 )
@@ -113,7 +115,7 @@ fun FavoriteActionDialog(
                 }
                 DialogOptionButton(
                     icon = Icons.AutoMirrored.Rounded.ArrowForward,
-                    label = "Sağa taşı",
+                    label = stringResource(R.string.action_move_right),
                     onClick = onMoveRight,
                     modifier = mod
                 )
@@ -126,7 +128,7 @@ fun FavoriteActionDialog(
             }
             DialogOptionButton(
                 icon = Icons.Rounded.DeleteOutline,
-                label = "Favoriden çıkar",
+                label = stringResource(R.string.action_remove_favorite),
                 onClick = onRemove,
                 tint = ProColors.Danger,
                 modifier = removeMod
@@ -134,7 +136,7 @@ fun FavoriteActionDialog(
 
             DialogOptionButton(
                 icon = Icons.Rounded.Close,
-                label = "Vazgeç",
+                label = stringResource(R.string.action_cancel),
                 onClick = onDismiss
             )
         }

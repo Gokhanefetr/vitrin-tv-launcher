@@ -42,6 +42,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,6 +53,7 @@ import androidx.tv.material3.Glow
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import app.vitrin.tv.R
 import app.vitrin.tv.data.ActiveOverlay
 import app.vitrin.tv.data.AppItem
 import app.vitrin.tv.data.LauncherUiState
@@ -164,7 +166,7 @@ fun LauncherScreen(
                 .fillMaxSize()
                 .padding(horizontal = 48.dp, vertical = 26.dp)
         ) {
-            // 1. Top Bar: Left Clock+Date (TR), Right Weather (isolated weather flow)
+            // 1. Top Bar: Left Clock+Date, Right Weather (isolated weather flow)
             TopStatusBar(
                 weatherStateFlow = weatherStateFlow,
                 modifier = Modifier.height(48.dp)
@@ -172,7 +174,7 @@ fun LauncherScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // 2. Hero "Devam et" Card
+            // 2. Hero Continue Card
             val continueApp = state.continueApp
             if (continueApp != null) {
                 ContinueCard(
@@ -196,13 +198,13 @@ fun LauncherScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Favoriler",
+                    text = stringResource(R.string.favorites_title),
                     color = ProColors.TextPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
                 Text(
-                    text = "Düzenlemek için uzun bas",
+                    text = stringResource(R.string.favorites_edit_hint),
                     color = ProColors.TextMuted,
                     fontSize = 11.sp
                 )
@@ -245,7 +247,7 @@ fun LauncherScreen(
                     contentAlignment = Alignment.CenterStart
                 ) {
                     Text(
-                        text = "Favori eklemek için Tüm Uygulamalar'ı açıp bir uygulamaya uzun basın.",
+                        text = stringResource(R.string.favorites_empty_hint),
                         color = ProColors.TextSecondary,
                         fontSize = 13.sp
                     )
@@ -254,7 +256,7 @@ fun LauncherScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // 4. Bottom Action Row: "Tüm uygulamalar" & "Hızlı ayarlar"
+            // 4. Bottom Action Row: All apps & Quick settings
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -262,7 +264,7 @@ fun LauncherScreen(
             ) {
                 BottomActionButton(
                     icon = Icons.Rounded.Apps,
-                    label = "Tüm uygulamalar",
+                    label = stringResource(R.string.all_apps_button),
                     badge = if (state.allApps.isNotEmpty()) "${state.allApps.size}" else null,
                     onClick = onOpenAllApps,
                     canReceiveFocus = isHomeInteractive,
@@ -271,8 +273,8 @@ fun LauncherScreen(
 
                 BottomActionButton(
                     icon = Icons.Rounded.Tune,
-                    label = "Hızlı ayarlar",
-                    badge = state.sleepTimer.activeMinutes?.let { "${it} dk" },
+                    label = stringResource(R.string.quick_settings_button),
+                    badge = state.sleepTimer.activeMinutes?.let { stringResource(R.string.minutes_short, it) },
                     onClick = onOpenQuickSettings,
                     canReceiveFocus = isHomeInteractive,
                     modifier = Modifier.focusRequester(quickSettingsBtnFocus)

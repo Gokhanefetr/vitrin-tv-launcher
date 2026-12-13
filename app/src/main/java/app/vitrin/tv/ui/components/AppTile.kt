@@ -33,6 +33,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,6 +47,7 @@ import androidx.tv.material3.Glow
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import app.vitrin.tv.R
 import app.vitrin.tv.data.AppItem
 import app.vitrin.tv.data.AppVisuals
 import app.vitrin.tv.ui.theme.ProColors
@@ -187,7 +189,7 @@ fun AppTile(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Star,
-                            contentDescription = "Favori",
+                            contentDescription = stringResource(R.string.cd_favorite),
                             tint = ProColors.Accent,
                             modifier = Modifier.size(13.dp)
                         )

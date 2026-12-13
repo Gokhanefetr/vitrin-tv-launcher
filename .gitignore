@@ -32,6 +32,8 @@ yedek_*/
 cikti/
 /ekran*.png
 duvar/
+wallpapers/
 
-# Keep documentation screenshots tracked
-!docs/ekran.png
+# Keep documentation images tracked
+!docs/screenshot.png
+!docs/social-preview.png

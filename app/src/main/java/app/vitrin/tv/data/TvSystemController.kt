@@ -9,6 +9,7 @@ import android.media.tv.TvInputManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.provider.Settings
+import app.vitrin.tv.R
 
 sealed interface SleepTimerApplyResult {
     data class AppliedSystemTimeout(val minutes: Int) : SleepTimerApplyResult
@@ -170,13 +171,16 @@ class TvSystemController(
         return runCatching {
             val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
                 ?: return ""
-            val active = cm.activeNetwork ?: return "Çevrimdışı"
-            val caps = cm.getNetworkCapabilities(active) ?: return "Çevrimdışı"
+            val active = cm.activeNetwork ?: return context.getString(R.string.network_offline)
+            val caps = cm.getNetworkCapabilities(active) ?: return context.getString(R.string.network_offline)
             when {
-                caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet bağlı"
-                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi bağlı"
-                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) -> "Bağlı"
-                else -> "Çevrimdışı"
+                caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ->
+                    context.getString(R.string.network_ethernet_connected)
+                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ->
+                    context.getString(R.string.network_wifi_connected)
+                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) ->
+                    context.getString(R.string.network_connected)
+                else -> context.getString(R.string.network_offline)
             }
         }.getOrDefault("")
     }
@@ -199,12 +203,12 @@ class TvSystemController(
     }
 
     private fun defaultTypeLabel(type: Int): String = when (type) {
-        TvInputInfo.TYPE_HDMI -> "HDMI"
-        TvInputInfo.TYPE_TUNER -> "Uydu / Canlı TV"
-        TvInputInfo.TYPE_DISPLAY_PORT -> "DisplayPort"
-        TvInputInfo.TYPE_COMPOSITE -> "AV / Kompozit"
-        TvInputInfo.TYPE_COMPONENT -> "Komponent"
-        TvInputInfo.TYPE_VGA -> "VGA"
-        else -> "Giriş"
+        TvInputInfo.TYPE_HDMI -> context.getString(R.string.input_type_hdmi)
+        TvInputInfo.TYPE_TUNER -> context.getString(R.string.input_type_tuner)
+        TvInputInfo.TYPE_DISPLAY_PORT -> context.getString(R.string.input_type_display_port)
+        TvInputInfo.TYPE_COMPOSITE -> context.getString(R.string.input_type_composite)
+        TvInputInfo.TYPE_COMPONENT -> context.getString(R.string.input_type_component)
+        TvInputInfo.TYPE_VGA -> context.getString(R.string.input_type_vga)
+        else -> context.getString(R.string.input_type_generic)
     }
 }

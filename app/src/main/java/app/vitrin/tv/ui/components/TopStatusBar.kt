@@ -1,5 +1,6 @@
 package app.vitrin.tv.ui.components
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import app.vitrin.tv.BuildConfig
+import app.vitrin.tv.data.WeatherRepository
 import app.vitrin.tv.data.WeatherState
 import app.vitrin.tv.ui.theme.ProColors
 import kotlinx.coroutines.delay
@@ -57,15 +62,24 @@ fun TopStatusBar(
         }
     }
 
-    val trLocale = remember { Locale.forLanguageTag("tr-TR") }
-    val timeFormatter = remember(trLocale) { SimpleDateFormat("HH:mm", trLocale) }
-    val dateFormatter = remember(trLocale) { SimpleDateFormat("d MMMM EEEE", trLocale) }
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val locale = remember(configuration) { Locale.getDefault() }
+    val is24Hour = DateFormat.is24HourFormat(context)
+    val timeFormatter = remember(locale, is24Hour) {
+        val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm")
+        SimpleDateFormat(pattern, locale)
+    }
+    val dateFormatter = remember(locale) {
+        val pattern = DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM")
+        SimpleDateFormat(pattern, locale)
+    }
 
     val dateObj = remember(nowMillis / 60_000L) { Date(nowMillis) }
-    val timeText = remember(dateObj) { timeFormatter.format(dateObj) }
-    val dateText = remember(dateObj) {
+    val timeText = remember(dateObj, timeFormatter) { timeFormatter.format(dateObj) }
+    val dateText = remember(dateObj, dateFormatter, locale) {
         dateFormatter.format(dateObj).replaceFirstChar { ch ->
-            if (ch.isLowerCase()) ch.titlecase(trLocale) else ch.toString()
+            if (ch.isLowerCase()) ch.titlecase(locale) else ch.toString()
         }
     }
 
@@ -74,7 +88,7 @@ fun TopStatusBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Left: Time + Turkish Date
+        // Left: Locale-aware Time + Date
         Row(
             verticalAlignment = Alignment.Bottom
         ) {
@@ -97,12 +111,15 @@ fun TopStatusBar(
 
         // Right: Weather (hidden cleanly if no cached or live data yet)
         if (weather.hasData) {
+            val conditionText = WeatherRepository.conditionResForWmo(weather.weatherCode)
+                ?.let { stringResource(it) }
+                .orEmpty()
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
                     imageVector = weatherIconFor(weather.weatherCode, weather.isDay),
-                    contentDescription = weather.conditionText,
+                    contentDescription = conditionText.ifEmpty { null },
                     tint = ProColors.TextPrimarySoft,
                     modifier = Modifier.size(26.dp)
                 )
@@ -121,9 +138,9 @@ fun TopStatusBar(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
-                    if (weather.conditionText.isNotEmpty()) {
+                    if (conditionText.isNotEmpty()) {
                         Text(
-                            text = weather.conditionText,
+                            text = conditionText,
                             color = ProColors.TextSecondary,
                             fontSize = 11.sp
                         )
